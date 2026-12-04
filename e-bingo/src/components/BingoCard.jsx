@@ -17,7 +17,7 @@ export default function BingoCard({ cardData, cardNumber, onRemove }) {
         setChecking(true);
         try {
             const res = await fetch(
-                `api/checkwin.php?playcard_token=${encodeURIComponent(playcard_token)}`
+                `/api/checkwin.php?playcard_token=${encodeURIComponent(playcard_token)}`
             );
             const text = (await res.text()).trim();
             setWinStatus(text === '1' ? 'win' : 'not-yet');
